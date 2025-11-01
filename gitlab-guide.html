@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitLab Guide Complet - Tout en Un</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-logo i {
+            font-size: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            opacity: 0.8;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon.gitlab {
+            background: linear-gradient(135deg, #fc6d26, #e24329);
+        }
+
+        .card-icon.github {
+            background: linear-gradient(135deg, #333, #000);
+        }
+
+        .card-icon.blue {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Screenshots */
+        .screenshot-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+        }
+
+        .screenshot-header {
+            background: #f8f9fa;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .screenshot-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .screenshot-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #dee2e6;
+        }
+
+        .screenshot-dots span:nth-child(1) {
+            background: #ff5f57;
+        }
+
+        .screenshot-dots span:nth-child(2) {
+            background: #ffbd2e;
+        }
+
+        .screenshot-dots span:nth-child(3) {
+            background: #28ca42;
+        }
+
+        .screenshot-title {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .step-image {
+            width: 100%;
+            height: auto;
+            border-radius: 0;
+        }
+
+        /* Steps */
+        .step {
+            margin-bottom: 3rem;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .step-title h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .step-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .step-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .step-instructions {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .step-instructions h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .step-instructions ol {
+            margin-left: 1.5rem;
+        }
+
+        .step-instructions li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .comparison-header > div {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            border-bottom: 1px solid #e9ecef;
+            transition: background-color 0.3s ease;
+        }
+
+        .comparison-row:hover {
+            background-color: #f8f9fa;
+        }
+
+        .comparison-row > div {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .feature-rating.excellent {
+            background: rgba(72, 187, 120, 0.1);
+            color: #2f855a;
+        }
+
+        .feature-rating.good {
+            background: rgba(237, 137, 54, 0.1);
+            color: #c05621;
+        }
+
+        .feature-rating.average {
+            background: rgba(245, 101, 101, 0.1);
+            color: #c53030;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background: white;
+            border: none;
+            width: 100%;
+            text-align: left;
+            transition: background-color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background-color: #f8f9fa;
+        }
+
+        .faq-question h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+
+        .faq-question i {
+            color: #667eea;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 200px;
+        }
+
+        .faq-answer p {
+            color: #666;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .step-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .step-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .comparison-header,
+            .comparison-row {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .comparison-row > div {
+                padding: 1rem;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Section spacing */
+        .section:nth-child(even) {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fab fa-gitlab"></i>
+                <span>GitLab Guide</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#accueil" class="nav-link">Accueil</a></li>
+                <li><a href="#compte" class="nav-link">Créer un Compte</a></li>
+                <li><a href="#projet" class="nav-link">Créer un Projet</a></li>
+                <li><a href="#comparaison" class="nav-link">Comparaison</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+            </ul>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Guide Complet GitLab</h1>
+                <p class="hero-subtitle">Apprenez GitLab de A à Z avec des tutoriels visuels, des captures d'écran et des guides détaillés</p>
+                <div class="hero-buttons">
+                    <a href="#compte" class="btn btn-primary">
+                        <i class="fas fa-play"></i>
+                        Commencer le Tutoriel
+                    </a>
+                    <a href="#comparaison" class="btn btn-secondary">
+                        <i class="fas fa-balance-scale"></i>
+                        Voir la Comparaison
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="screenshot-container">
+                    <div class="screenshot-header">
+                        <div class="screenshot-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="screenshot-title">GitLab Dashboard</div>
+                    </div>
+                    <div class="screenshot-content">
+                        <img src="images/Capture d'écran 2025-10-26 195723.png" alt="Tableau de bord GitLab" class="step-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GitLab Definition Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Qu'est-ce que GitLab ?</h2>
+            <p class="section-subtitle">Découvrez la plateforme DevOps complète qui révolutionne le développement logiciel</p>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon gitlab">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <h3>Gestion de Code Source</h3>
+                    <p>GitLab est avant tout une plateforme de gestion de code source basée sur Git, similaire à GitHub mais avec des fonctionnalités DevOps intégrées.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon blue">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>DevOps Intégré</h3>
+                    <p>Contrairement à d'autres plateformes, GitLab intègre nativement le CI/CD, la gestion des déploiements, et le monitoring dans une seule solution.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon gitlab">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Collaboration Avancée</h3>
+                    <p>Outils de collaboration complets : issues, merge requests, wikis, et gestion d'équipe pour optimiser le travail en groupe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Créer un Compte Section -->
+    <section id="compte" class="section">
+        <div class="container">
+            <h2 class="section-title">Créer un Compte GitLab</h2>
+            <p class="section-subtitle">Guide rapide en 4 étapes simples pour créer votre compte GitLab</p>
+            
+            <!-- Step 1 -->
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <div class="step-title">
+                        <h2>Visitez le site GitLab</h2>
+                        <p>Rendez-vous sur gitlab.com et cliquez sur "Register"</p>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <div class="screenshot-container">
+                        <div class="screenshot-header">
+                            <div class="screenshot-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="screenshot-title">gitlab.com</div>
+                        </div>
+                        <div class="screenshot-content" style="background-color: #000;">
+                            <img src="images\gitlab-logo-200.avif" alt="Page d'accueil GitLab" class="step-image">
+                        </div>
+                    </div>
+                    <div class="step-instructions">
+                        <h3>Instructions :</h3>
+                        <ol>
+                            <li>Ouvrez votre navigateur web</li>
+                            <li>Allez sur <a href="https://gitlab.com" target="_blank">gitlab.com</a></li>
+                            <li>Cliquez sur le bouton "Register" en haut à droite</li>
+                            <li>Ou cliquez sur "Get started for free" au centre de la page</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <div class="step-title">
+                        <h2>Remplissez le formulaire d'inscription</h2>
+                        <p>Entrez vos informations personnelles</p>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <div class="screenshot-container">
+                        <div class="screenshot-header">
+                            <div class="screenshot-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="screenshot-title">Inscription GitLab</div>
+                        </div>
+                        <div class="screenshot-content">
+                            <img src="images/Capture d'écran 2025-10-26 195455.png" alt="Formulaire d'inscription GitLab" class="step-image">
+                        </div>
+                    </div>
+                    <div class="step-instructions">
+                        <h3>Instructions :</h3>
+                        <ol>
+                            <li><strong>Username :</strong> Choisissez un nom d'utilisateur unique</li>
+                            <li><strong>Email :</strong> Utilisez une adresse email valide</li>
+                            <li><strong>Password :</strong> Créez un mot de passe sécurisé</li>
+                            <li>Cochez la case pour accepter les conditions</li>
+                            <li>Cliquez sur "Register" ou utilisez Google/GitHub</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <div class="step-title">
+                        <h2>Vérifiez votre email</h2>
+                        <p>Confirmez votre adresse email</p>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <div class="screenshot-container">
+                        <div class="screenshot-header">
+                            <div class="screenshot-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="screenshot-title">Vérification Email</div>
+                        </div>
+                        <div class="screenshot-content">
+                            <img src="images\Capture d'écran 2025-10-26 195514.png" alt="Page de vérification email GitLab" class="step-image">
+                        </div>
+                    </div>
+                    <div class="step-instructions">
+                        <h3>Instructions :</h3>
+                        <ol>
+                            <li>Vérifiez votre boîte email</li>
+                            <li>Cherchez l'email de GitLab (vérifiez les spams)</li>
+                            <li>Cliquez sur le lien de confirmation</li>
+                            <li>Vous serez redirigé vers GitLab</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">4</div>
+                    <div class="step-title">
+                        <h2>Configurez votre profil</h2>
+                        <p>Personnalisez votre compte GitLab</p>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <div class="screenshot-container">
+                        <div class="screenshot-header">
+                            <div class="screenshot-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="screenshot-title">Profil GitLab</div>
+                        </div>
+                        <div class="screenshot-content">
+                            <img src="images\Capture d'écran 2025-10-26 195558.png" alt="Configuration du profil GitLab" class="step-image">
+                        </div>
+                    </div>
+                    <div class="step-instructions">
+                        <h3>Instructions :</h3>
+                        <ol>
+                            <li><strong>Photo de profil :</strong> Ajoutez une photo (optionnel)</li>
+                            <li><strong>Nom complet :</strong> Remplissez votre nom et prénom</li>
+                            <li><strong>Bio :</strong> Décrivez-vous en quelques mots</li>
+                            <li><strong>Localisation :</strong> Indiquez votre ville</li>
+                            <li>Cliquez sur "Complete setup"</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Créer un Projet Section -->
+    <section id="projet" class="section">
+        <div class="container">
+            <h2 class="section-title">Créer un Projet GitLab</h2>
+            <p class="section-subtitle">Guide rapide pour créer votre premier projet GitLab</p>
+            
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <div class="step-title">
+                        <h2>Accédez au tableau de bord</h2>
+                        <p>Connectez-vous et naviguez vers la création de projet</p>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <div class="screenshot-container">
+                        <div class="screenshot-header">
+                            <div class="screenshot-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="screenshot-title">Dashboard GitLab</div>
+                        </div>
+                        <div class="screenshot-content">
+                            <img src="images\Capture d'écran 2025-10-26 195647.png" alt="Tableau de bord GitLab" class="step-image">
+                        </div>
+                    </div>
+                    <div class="step-instructions">
+                        <h3>Instructions :</h3>
+                        <ol>
+                            <li>Connectez-vous à votre compte GitLab</li>
+                            <li>Vous arrivez sur votre tableau de bord</li>
+                            <li>Cliquez sur le bouton "New Project"</li>
+                            <li>Ou utilisez le menu "Projects" > "New Project"</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon blue">
+                        <i class="fas fa-folder-plus"></i>
+                    </div>
+                    <h3>Projet Vide</h3>
+                    <p>Commencez de zéro avec un dépôt Git vide. Idéal pour apprendre les bases.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon gitlab">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Import</h3>
+                    <p>Importez un projet existant depuis GitHub ou autre plateforme Git.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon blue">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3>Template</h3>
+                    <p>Utilisez un template prédéfini (React, Node.js, Python, etc.).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparaison Section -->
+    <section id="comparaison" class="section">
+        <div class="container">
+            <h2 class="section-title">GitLab vs GitHub</h2>
+            <p class="section-subtitle">Comparaison détaillée des deux plateformes de gestion de code source</p>
+            
+            <div class="comparison-table">
+                <div class="comparison-header">
+                    <div>Fonctionnalité</div>
+                    <div>
+                        <i class="fab fa-gitlab"></i>
+                        <span>GitLab</span>
+                    </div>
+                    <div>
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </div>
+                </div>
+                
+                <div class="comparison-row">
+                    <div>
+                        <strong>Projets privés gratuits</strong>
+                        <br><small>Nombre de projets privés inclus gratuitement</small>
+                    </div>
+                    <div>
+                        <div class="feature-rating excellent">
+                            <i class="fas fa-star"></i>
+                            <span>Illimité</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="feature-rating good">
+                            <i class="fas fa-star"></i>
+                            <span>Illimité (avec limitations)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comparison-row">
+                    <div>
+                        <strong>CI/CD intégré</strong>
+                        <br><small>Pipeline de déploiement automatique</small>
+                    </div>
+                    <div>
+                        <div class="feature-rating excellent">
+                            <i class="fas fa-check"></i>
+                            <span>GitLab CI inclus</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="feature-rating good">
+                            <i class="fas fa-check"></i>
+                            <span>GitHub Actions (séparé)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comparison-row">
+                    <div>
+                        <strong>Communauté</strong>
+                        <br><small>Taille et activité de la communauté</small>
+                    </div>
+                    <div>
+                        <div class="feature-rating good">
+                            <i class="fas fa-users"></i>
+                            <span>En croissance</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="feature-rating excellent">
+                            <i class="fas fa-users"></i>
+                            <span>Très large</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comparison-row">
+                    <div>
+                        <strong>Interface utilisateur</strong>
+                        <br><small>Facilité d'utilisation et design</small>
+                    </div>
+                    <div>
+                        <div class="feature-rating good">
+                            <i class="fas fa-desktop"></i>
+                            <span>Moderne</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="feature-rating excellent">
+                            <i class="fas fa-desktop"></i>
+                            <span>Très intuitive</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-grid" style="margin-top: 3rem;">
+                <div class="card">
+                    <div class="card-icon gitlab">
+                        <i class="fab fa-gitlab"></i>
+                    </div>
+                    <h3>Choisissez GitLab si :</h3>
+                    <ul style="text-align: left; color: #666;">
+                        <li>Vous voulez une solution DevOps complète</li>
+                        <li>Vous avez besoin de CI/CD gratuit</li>
+                        <li>Vous travaillez sur des projets privés</li>
+                        <li>Vous voulez un déploiement automatique</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon github">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <h3>Choisissez GitHub si :</h3>
+                    <ul style="text-align: left; color: #666;">
+                        <li>Vous voulez une large communauté</li>
+                        <li>Vous travaillez sur des projets open source</li>
+                        <li>Vous voulez une visibilité maximale</li>
+                        <li>Vous utilisez déjà l'écosystème GitHub</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+        <div class="container">
+            <h2 class="section-title">Questions Fréquentes</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>GitLab est-il vraiment gratuit ?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Oui ! GitLab offre un plan gratuit avec des projets privés illimités, 400 minutes de CI/CD par mois, et toutes les fonctionnalités essentielles pour commencer.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>GitLab vs GitHub : lequel choisir ?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>GitLab est idéal si vous voulez une solution DevOps complète avec CI/CD intégré. GitHub est parfait pour l'open source et la communauté. Consultez notre comparaison détaillée ci-dessus.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Comment migrer depuis GitHub ?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>GitLab propose des outils d'importation automatique depuis GitHub. Vous pouvez migrer vos projets, issues, et historique Git en quelques clics.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>GitLab fonctionne-t-il avec Docker ?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolument ! GitLab inclut un Docker Registry intégré et des outils de conteneurisation avancés pour simplifier le déploiement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #2c3e50; color: white; padding: 3rem 0 1rem; margin-top: 4rem;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">
+                        <i class="fab fa-gitlab"></i>
+                        <span>GitLab Guide</span>
+                    </div>
+                    <p style="color: #bdc3c7;">Guide complet pour apprendre GitLab en français</p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: #ecf0f1;">Guides</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.5rem;"><a href="#compte" style="color: #bdc3c7; text-decoration: none;">Créer un Compte</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#projet" style="color: #bdc3c7; text-decoration: none;">Créer un Projet</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#comparaison" style="color: #bdc3c7; text-decoration: none;">Comparaison</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: #ecf0f1;">Ressources</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.5rem;"><a href="https://gitlab.com" target="_blank" style="color: #bdc3c7; text-decoration: none;">GitLab.com</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="https://docs.gitlab.com" target="_blank" style="color: #bdc3c7; text-decoration: none;">Documentation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 2rem; border-top: 1px solid #34495e; color: #bdc3c7;">
+                <p>&copy; 2025 GitLab Guide. Créé pour l'apprentissage du développement par El hasnaoui Mohamed.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (mobileMenuToggle && navMenu) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+                });
+            }
+
+            // FAQ functionality
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', function() {
+                    // Close all other FAQ items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+
+            // Smooth scrolling for navigation links
+            const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        const offsetTop = targetSection.offsetTop - 80;
+                        
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+
